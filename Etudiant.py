@@ -1,4 +1,22 @@
 from datetime import datetime
+import os
+
+# ================================
+# Structure Etudiant:
+# - Matricule
+# - Nom
+# - Prénom
+# - Age
+# - Moyenne
+# --------------------
+# 1. Chargement
+# 2. Affichage global
+# 3. Recherche par Matricule
+# 4. Affichage par tranche d'âge
+# 5. Menu principal
+# ================================
+def clear_screen():
+    os.system('cls')
 
 Etudiant = []
 def recherch(x):
@@ -9,6 +27,7 @@ def recherch(x):
             
 
 def chargement():
+    clear_screen()
     global Etudiant
     Etudiant = []
     while True:
@@ -47,9 +66,11 @@ def chargement():
             "age": age,
             "moyenne": moyenne,
         })
+        clear_screen()
 
 
 def affichage_global():
+    clear_screen()
     print(f"{'Structure Etudiant':^87}")
     print(f"Date : {datetime.now()}")
     print(f"{'='*87}")
@@ -58,12 +79,16 @@ def affichage_global():
     for v in Etudiant:
         print(f"{v['matricule']:^18}={v['nom']:^18}={v['prenom']:^18}={v['age']:^10}={v['moyenne']:^18}")
     print(f"{'='*87}")
+    input("Click on Entre Pour Conttinue....")
+
 
 
 def recherche_par_matricule():
+    clear_screen()
     choix = input("Entrez Matricul Pour Afficher : ").strip().upper()
     POS = recherch(choix)
     if POS!= -1 :
+        clear_screen()
         print(f"{'Resultat De Recherch':^87}")
         print(f"Matricul : {Etudiant[POS]['matricule']}")
         print(f"Date : {datetime.now()}")
@@ -73,9 +98,12 @@ def recherche_par_matricule():
         print(f"{Etudiant[POS]['matricule']:^18}={Etudiant[POS]['nom']:^18}={Etudiant[POS]['prenom']:^18}={Etudiant[POS]['age']:^10}={Etudiant[POS]['moyenne']:^18}")
     else :
         print("No Etudian dans cest Matricul")
+    input("Click on Entre Pour Conttinue....")
+
 
 
 def affichage_par_age():
+    clear_screen()
     print(f"1/ . Pour Affciher Tout les resultat avec age (moins) de 20")
     print(f"2/ . Pour Affciher Tout les resultat avec age (plus) de 20")
     while True:
@@ -88,6 +116,7 @@ def affichage_par_age():
         except ValueError:
             print("Entrez 1 or 2 intiger (entier) Number!")
     if choix == 1:
+        clear_screen()
         print(f"{'Resultat De moins -20 in age':^87}")
         print(f"Age : -20")
         print(f"Date : {datetime.now()}")
@@ -98,6 +127,7 @@ def affichage_par_age():
             if v['age'] < 20 :
                 print(f"{v['matricule']:^18}={v['nom']:^18}={v['prenom']:^18}={v['age']:^10}={v['moyenne']:^18}")
     elif choix == 2 :
+        clear_screen()
         print(f"{'Resultat De Plus +20 in age':^87}")
         print(f"Age : +20")
         print(f"Date : {datetime.now()}")
@@ -107,9 +137,11 @@ def affichage_par_age():
         for v in Etudiant:
             if v['age'] >= 20 :
                 print(f"{v['matricule']:^18}={v['nom']:^18}={v['prenom']:^18}={v['age']:^10}={v['moyenne']:^18}")
+    input("Click on Entre Pour Conttinue....")
 
 def menu():
     while True:
+        clear_screen()
         print(f"{'= MENU PRINCEPAL =':^25}")
         print("1.  Chargement")
         print("2.  Affichage global")
